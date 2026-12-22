@@ -15,7 +15,7 @@ const Navbar = () => {
         nav?.classList.remove("navbar-reduce");
       }
 
-      const sections = ["home", "work", "about", "contact"];
+      const sections = ["home", "work", "experience", "about", "contact"];
       const scrollPosition = window.pageYOffset + 120;
 
       for (const sectionId of sections) {
@@ -98,6 +98,15 @@ const Navbar = () => {
                 onClick={(e) => handleLinkClick(e, "work")}
               >
                 Work
+              </a>
+            </li>
+            <li className="nav-item">
+              <a
+                className={`nav-link ${activeSection === "experience" ? "active" : ""}`}
+                href="#experience"
+                onClick={(e) => handleLinkClick(e, "experience")}
+              >
+                Experience
               </a>
             </li>
             <li className="nav-item">

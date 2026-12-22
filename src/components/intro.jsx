@@ -27,7 +27,7 @@ const Intro = () => {
           <div className="container" style={{ display: 'flex', alignItems: 'center', gap: '32px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <img
               src={fotoPerfil}
-              alt="Yeudi Martinez - AI Developer & Software Engineer"
+              alt="Yeudi Martínez Sánchez, Software Engineer"
               style={{
                 width: 260,
                 height: 260,
@@ -39,9 +39,26 @@ const Intro = () => {
               }}
             />
             <div style={{ textAlign: 'center', maxWidth: '700px' }}>
-              <h1 className="intro-title mb-3" style={{ fontSize: '2.4rem', lineHeight: 1.2 }}>
-                Custom AI & Software Solutions for Businesses
+              <p style={{
+                display: 'inline-block',
+                margin: '0 0 14px 0',
+                padding: '6px 16px',
+                borderRadius: '20px',
+                background: 'rgba(79, 195, 247, 0.12)',
+                border: '1px solid rgba(79, 195, 247, 0.35)',
+                color: '#e2f4fd',
+                fontSize: '0.95rem',
+                fontWeight: 600,
+                letterSpacing: '0.3px'
+              }}>
+                Software Engineer at First Factory
+              </p>
+              <h1 className="intro-title mb-2" style={{ fontSize: 'clamp(2.1rem, 6vw, 2.9rem)', lineHeight: 1.15 }}>
+                Yeudi Martínez Sánchez
               </h1>
+              <p style={{ color: '#ffffff', fontSize: '1.35rem', fontWeight: 600, lineHeight: 1.35, margin: '0 0 14px 0' }}>
+                Custom AI & Software Solutions for Businesses
+              </p>
               <p className="intro-subtitle mb-3" style={{ 
                 fontSize: '1.15rem', 
                 color: '#4fc3f7', 

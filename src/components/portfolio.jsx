@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Carousel from "./carousel";
 import AllservicesCarousel from "../utils/allservicesCarousel";
 import LazyImage from "./LazyImage";
 import LazyVideo from "./LazyVideo";
 import Lightbox from "./lightbox.jsx";
-import { trackEvent, getLikesCount } from "../utils/analytics";
+import { trackEvent } from "../utils/analytics";
 
 // Imágenes de Publicista IA
 import publicista1 from "../images/PublicistaIA/1.png";
@@ -22,6 +22,7 @@ import logoPoderJudicial from "../images/logos/poderjudicial-Photoroom.png";
 import logoRuffTuff from "../images/logos/rufftufflogo-Photoroom.png";
 import logoLD from "../images/logos/LDlogo-Photoroom.png";
 import logoMarybbq from "../images/logos/marybbqLOGO-Photoroom.png";
+import { FIRST_FACTORY_LOGO } from "../utils/brandLogos";
 
 // Imágenes de videojuegos
 import mm1 from "../images/MISIONMONEY/MISIONMONEYVR_1.png";
@@ -78,27 +79,6 @@ const Portfolio = () => {
 
   const [lightboxImages, setLightboxImages] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
-  const [likesData, setLikesData] = useState({});
-
-  // Cargar contador de likes desde Google Sheets al montar el componente
-  useEffect(() => {
-    const fetchLikes = async () => {
-      const data = await getLikesCount();
-      setLikesData(data);
-    };
-    fetchLikes();
-  }, []);
-
-  // Manejar el clic en "Me gusta"
-  const handleLike = (projectId) => {
-    // Actualización optimista de la interfaz
-    setLikesData((prev) => ({
-      ...prev,
-      [projectId]: (prev[projectId] || 0) + 1,
-    }));
-    // Registrar evento en Google Sheets
-    trackEvent("like", projectId);
-  };
 
   // Definición de las galerías para el Lightbox nativo
   const iaSecurityGallery = [
@@ -179,40 +159,6 @@ const Portfolio = () => {
     setShowAllWebProjects((prev) => !prev);
   };
 
-  // Renderizador del botón de me gusta reutilizable
-  const renderLikeButton = (projectId) => (
-    <button
-      onClick={() => handleLike(projectId)}
-      style={{
-        background: 'none',
-        border: 'none',
-        color: '#ff4b5c',
-        cursor: 'pointer',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '6px',
-        padding: '6px 14px',
-        borderRadius: '20px',
-        backgroundColor: 'rgba(255, 75, 92, 0.1)',
-        transition: 'all 0.2s',
-        fontSize: '0.85rem',
-        fontWeight: 'bold',
-        outline: 'none'
-      }}
-      onMouseOver={(e) => {
-        e.currentTarget.style.backgroundColor = 'rgba(255, 75, 92, 0.2)';
-        e.currentTarget.style.transform = 'scale(1.05)';
-      }}
-      onMouseOut={(e) => {
-        e.currentTarget.style.backgroundColor = 'rgba(255, 75, 92, 0.1)';
-        e.currentTarget.style.transform = 'scale(1)';
-      }}
-      aria-label={`Like ${projectId}`}
-    >
-      ❤️ {likesData[projectId] || 0}
-    </button>
-  );
-
   return (
     <>
       <section id="work" className="portfolio-mf sect-pt4 route">
@@ -232,7 +178,7 @@ const Portfolio = () => {
 
           {/* TRUSTED BY SECTION */}
           <div className="row mb-5">
-            <div className="col-12 text-center">
+            <div className="col-12 text-center" style={{flexDirection: 'column', alignItems: 'center'}}>
               <p style={{color: '#94a3b8', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '25px'}}>
                 Trusted By
               </p>
@@ -243,6 +189,7 @@ const Portfolio = () => {
                 flexWrap: 'wrap',
                 gap: '50px'
               }}>
+                <img src={FIRST_FACTORY_LOGO} alt="First Factory" style={{height: '24px', width: 'auto', objectFit: 'contain', opacity: 0.95}} />
                 <img src={logoPoderJudicial} alt="Poder Judicial Costa Rica" style={{height: '70px', objectFit: 'contain', opacity: 0.9, filter: 'brightness(1.1)'}} />
                 <img src={logoTec} alt="TEC Costa Rica" style={{height: '55px', objectFit: 'contain', opacity: 0.9, filter: 'brightness(1.1)'}} />
                 <img src={logoRuffTuff} alt="Ruff & Tuff TV" style={{height: '70px', objectFit: 'contain', opacity: 0.9, filter: 'brightness(1.1)'}} />
@@ -261,7 +208,7 @@ const Portfolio = () => {
           >
             {promoImages.length > 0 && (
               <div className="promo-bg">
-                <Carousel images={promoImages} title="Promotional Background" />
+                <Carousel images={promoImages} />
               </div>
             )}
             <h4 className="mt-5 mb-3" style={{fontWeight:'bold', color:'#fff'}}>AI Projects</h4>
@@ -297,9 +244,6 @@ const Portfolio = () => {
                           </div>
                         </li>
                       </ul>
-                      <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        {renderLikeButton('MVP Poder Judicial')}
-                      </div>
                     </div>
                   </div>
                   
@@ -386,9 +330,6 @@ const Portfolio = () => {
                         <li><b>Rol:</b> AI Engineer & Full-Stack Developer.</li>
                         <li><b>Resultado:</b> Reducción del 85% tiempo de ideación y producción de copies para campañas digitales.</li>
                       </ul>
-                      <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        {renderLikeButton('Publicista IA')}
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -425,7 +366,6 @@ const Portfolio = () => {
                       </ul>
                       
                       <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                        {renderLikeButton('YEOO Company')}
                         <a 
                           href="https://yeoo-company.pages.dev/" 
                           target="_blank" 
@@ -571,9 +511,6 @@ const Portfolio = () => {
                       <li>Commercial website with integrated CRM system for mobile phone store.</li>
                       <li><b>Client:</b> Leonardo Jimenez</li>
                     </ul>
-                    <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      {renderLikeButton('Mundo Movil JR')}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -600,9 +537,6 @@ const Portfolio = () => {
                       <li>Guest-oriented content: photos of the place, experience description and quick contact methods.</li>
                       <li>Simple navigation by sections like Home, Rooms, Location and Contact.</li>
                     </ul>
-                    <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                      {renderLikeButton('Hotel Campo Arenal')}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -629,7 +563,6 @@ const Portfolio = () => {
                       <li>Simple navigation by sections like Home, Routes, Blog and Contact.</li>
                     </ul>
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                      {renderLikeButton('TicoTrekker')}
                       <a 
                         href="https://ticotrekker.com/" 
                         target="_blank" 
@@ -665,9 +598,6 @@ const Portfolio = () => {
                       <li>Coverage in La Fortuna and surrounding areas with direct contact for quotes.</li>
                       <li>Visible calls-to-action to request budget and schedule a visit.</li>
                     </ul>
-                    <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      {renderLikeButton('Construcciones La Fortuna')}
-                    </div>
                   </div>
                 </div>
               </div>
@@ -697,7 +627,6 @@ const Portfolio = () => {
                           <li><b>Client:</b> Lic. Olivia Oca Varela</li>
                         </ul>
                         <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                          {renderLikeButton('Lawyer Olivia Oca')}
                           <a 
                             href="https://abogadamariaoliviaocavarela.pages.dev/" 
                             target="_blank" 
@@ -729,9 +658,6 @@ const Portfolio = () => {
                           <li><b>Stack:</b> React, Supabase (Auth/DB/Storage with RLS), React Hook Form, Cloudflare Hosting</li>
                           <li><b>Client:</b> Dra Daniela Oca Varela</li>
                         </ul>
-                        <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          {renderLikeButton('Medical Patient CRM')}
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -758,7 +684,6 @@ const Portfolio = () => {
                           <li><b>Notas:</b> Navegación por anclas (#home, #menu, #contacto), CTA a WhatsApp desde móvil/desktop y sección de redes para contacto rápido.</li>
                         </ul>
                         <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                          {renderLikeButton('Pizzeria Rinconcito')}
                           <a 
                             href="https://pizzeria-rinconcito-lafortuna.pages.dev/" 
                             target="_blank" 
@@ -795,7 +720,6 @@ const Portfolio = () => {
                             <li>Llamados a la acción visibles para planear la visita y resolver dudas.</li>
                           </ul>
                           <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                            {renderLikeButton('Green Eco Park')}
                             <a 
                               href="https://greenecopark.com/" 
                               target="_blank" 
@@ -1100,7 +1024,6 @@ const Portfolio = () => {
                     
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                        {renderLikeButton('Skull Troop')}
                         <a 
                           href="https://yeoogames.itch.io/skull-troop" 
                           target="_blank" 
@@ -1157,9 +1080,6 @@ const Portfolio = () => {
                     </ul>
                     
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                        {renderLikeButton('Skull Troop VR')}
-                      </div>
                       <a 
                         href="https://youtu.be/tlA6WmyO5rM" 
                         target="_blank" 
@@ -1205,7 +1125,6 @@ const Portfolio = () => {
                     
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                        {renderLikeButton('Skull Fights')}
                         <a 
                           href="https://yeoogames.itch.io/skull-fight" 
                           target="_blank" 
@@ -1259,9 +1178,6 @@ const Portfolio = () => {
                     </ul>
                     
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                        {renderLikeButton('Mission Money')}
-                      </div>
                       <a 
                         href="https://www.youtube.com/watch?v=a9VQpjFfpTU" 
                         target="_blank" 
@@ -1306,7 +1222,6 @@ const Portfolio = () => {
                     </ul>
                     
                     <div style={{ marginTop: 'auto', paddingTop: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
-                      {renderLikeButton('Penguin Adventure')}
                       <a 
                         href="https://yeoogames.itch.io/penguin-adventure" 
                         target="_blank" 

@@ -5,7 +5,7 @@ const About = () => {
     {
       id: "first-p-about",
       content:
-        "I help businesses solve real problems with AI, automation, and scalable web platforms. From real-time computer vision systems deployed for government institutions to production websites serving thousands of users — I deliver solutions that work."
+        "I'm a Software Engineer at First Factory, a nearshore software development company building AI, cloud and full-stack solutions for U.S. clients. I solve real problems with AI, automation, and scalable web platforms — from real-time computer vision systems deployed for government institutions to production websites serving thousands of users."
     },
     {
       id: "second-p-about",
@@ -71,23 +71,7 @@ const About = () => {
             <div className="box-shadow-full">
               <div className="row">
                 <div className="col-md-6">
-                  <div className="row">
-                    <div
-                      className="col-sm-6 col-md-5"
-                      style={{ margin: "0 auto" }}
-                    >
-                      <div
-                        className="about-img"
-                        style={{ textAlign: "center" }}
-                      >
-                        <img
-                          className="img-fluid rounded b-shadow-a"
-                          alt=""
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{ marginTop: 20 }}>
+                  <div>
                     <strong>TECHNICAL SKILLS:</strong>
                     <div style={{ marginTop: '15px' }}>
                       {skillCategories.map((category, categoryIndex) => (
